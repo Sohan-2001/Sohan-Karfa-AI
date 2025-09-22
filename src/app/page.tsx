@@ -232,7 +232,7 @@ export default function Home() {
 
   return (
     <div className="flex h-dvh w-full flex-col bg-background p-2.5">
-      <header className="flex items-center justify-between p-4 border-b shrink-0">
+      <header className="flex items-center justify-between p-2 border-b shrink-0">
           <div className="flex items-center gap-2">
               <Bot className="size-8 text-primary" />
               <div>
@@ -316,7 +316,7 @@ export default function Home() {
           </div>
         </ScrollArea>
       </main>
-      <footer className="flex flex-col items-center gap-2 p-4 border-t shrink-0">
+      <footer className="flex flex-col items-center gap-2 p-2 border-t shrink-0">
         <div className="h-6 text-sm text-muted-foreground flex items-center">
           {getStatusIndicator()}
         </div>
