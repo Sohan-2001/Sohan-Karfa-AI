@@ -316,7 +316,7 @@ export default function Home() {
           </div>
         </ScrollArea>
       </main>
-      <footer className="flex flex-col items-center gap-4 p-6 border-t shrink-0">
+      <footer className="flex flex-col items-center gap-2 p-4 border-t shrink-0">
         <div className="h-6 text-sm text-muted-foreground flex items-center">
           {getStatusIndicator()}
         </div>
