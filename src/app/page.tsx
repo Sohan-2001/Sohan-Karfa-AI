@@ -201,7 +201,7 @@ export default function Home() {
   };
 
   return (
-    <main className="flex min-h-screen w-full flex-col p-[10px]">
+    <main className="flex min-h-dvh w-full flex-col p-2.5">
       <Card className="w-full flex-1 flex flex-col shadow-2xl shadow-primary/10">
         <CardHeader className="text-center relative">
           <div className="flex justify-center items-center gap-2 mb-2">
@@ -213,9 +213,9 @@ export default function Home() {
             <div className="absolute top-4 right-4">
                <AlertDialog>
                   <AlertDialogTrigger asChild>
-                    <Button variant="destructive" size="sm">
-                      <Trash2 className="size-4 mr-2" />
-                      Delete All
+                    <Button variant="destructive" size="icon">
+                      <Trash2 className="size-4" />
+                      <span className="sr-only">Delete All</span>
                     </Button>
                   </AlertDialogTrigger>
                   <AlertDialogContent>
