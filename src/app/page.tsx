@@ -292,7 +292,7 @@ export default function Home() {
       </header>
       <main className="flex-1 overflow-auto p-6">
         <ScrollArea className="h-full w-full pr-4" ref={scrollAreaRef}>
-          <div className="space-y-4 max-w-3xl mx-auto w-full">
+          <div className="space-y-4 w-full">
             {conversation.map((turn) => (
               <ChatBubble key={turn.id} turn={turn} onDelete={() => handleDeleteMessage(turn.id)} />
             ))}
