@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { Bot, Loader2, Mic, MicOff, Square, User, Volume2 } from 'lucide-react';
+import { Bot, Loader2, Mic, MicOff, Square, User, Volume2, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -9,9 +9,22 @@ import { cn } from '@/lib/utils';
 import { getAiResponse } from './actions';
 import { ChatBubble } from '@/components/chat-bubble';
 import { useToast } from "@/hooks/use-toast";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+
 
 type ConversationStatus = 'idle' | 'listening' | 'processing' | 'speaking';
-type ConversationTurn = {
+export type ConversationTurn = {
+  id: number;
   speaker: 'user' | 'ai';
   text: string;
 };
@@ -27,6 +40,29 @@ export default function Home() {
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
   const { toast } = useToast();
+
+  useEffect(() => {
+    try {
+      const cachedConvo = localStorage.getItem('conversation');
+      if (cachedConvo) {
+        setConversation(JSON.parse(cachedConvo));
+      } else {
+        setConversation([{ id: Date.now(), speaker: 'ai', text: "Hello! I'm Sohan. You can ask me anything about my professional background." }]);
+      }
+    } catch (error) {
+        console.error("Failed to parse conversation from localStorage", error);
+        setConversation([{ id: Date.now(), speaker: 'ai', text: "Hello! I'm Sohan. You can ask me anything about my professional background." }]);
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('conversation', JSON.stringify(conversation));
+    } catch (error) {
+      console.error("Failed to save conversation to localStorage", error);
+    }
+  }, [conversation]);
+
 
   useEffect(() => {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -82,9 +118,6 @@ export default function Home() {
 
     recognitionRef.current = recognition;
 
-    if (conversation.length === 0) {
-      setConversation([{ speaker: 'ai', text: "Hello! I'm Sohan. You can ask me anything about my professional background." }]);
-    }
   }, [toast, status]);
 
   useEffect(() => {
@@ -98,11 +131,13 @@ export default function Home() {
     if (!transcript.trim()) return;
 
     setStatus('processing');
-    setConversation(prev => [...prev, { speaker: 'user', text: transcript }]);
+    const userTurn = { id: Date.now(), speaker: 'user' as const, text: transcript };
+    setConversation(prev => [...prev, userTurn]);
     setCurrentTranscript('');
 
     const aiResponse = await getAiResponse(transcript);
-    setConversation(prev => [...prev, { speaker: 'ai', text: aiResponse }]);
+    const aiTurn = { id: Date.now() + 1, speaker: 'ai' as const, text: aiResponse };
+    setConversation(prev => [...prev, aiTurn]);
     speak(aiResponse);
   };
 
@@ -143,6 +178,14 @@ export default function Home() {
     setStatus('idle');
     setCurrentTranscript('');
   };
+  
+  const handleDeleteMessage = (id: number) => {
+    setConversation(prev => prev.filter(turn => turn.id !== id));
+  };
+  
+  const handleDeleteAll = () => {
+    setConversation([{ id: Date.now(), speaker: 'ai', text: "Hello! I'm Sohan. You can ask me anything about my professional background." }]);
+  };
 
   const getStatusIndicator = () => {
     switch (status) {
@@ -160,18 +203,44 @@ export default function Home() {
   return (
     <main className="flex min-h-screen w-full flex-col p-[10px]">
       <Card className="w-full flex-1 flex flex-col shadow-2xl shadow-primary/10">
-        <CardHeader className="text-center">
+        <CardHeader className="text-center relative">
           <div className="flex justify-center items-center gap-2 mb-2">
             <Bot className="size-8 text-primary" />
             <CardTitle className="font-headline text-3xl">Sohanware</CardTitle>
           </div>
           <CardDescription>A casual conversational AI voice bot</CardDescription>
+          {conversation.length > 1 && (
+            <div className="absolute top-4 right-4">
+               <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button variant="destructive" size="sm">
+                      <Trash2 className="size-4 mr-2" />
+                      Delete All
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        This will permanently delete your entire conversation history. This action cannot be undone.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Cancel</AlertDialogCancel>
+                      <AlertDialogAction onClick={handleDeleteAll}>
+                        Delete
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+            </div>
+          )}
         </CardHeader>
         <CardContent className="flex-1 overflow-hidden">
           <ScrollArea className="h-full w-full pr-4" ref={scrollAreaRef}>
             <div className="space-y-4">
-              {conversation.map((turn, index) => (
-                <ChatBubble key={index} speaker={turn.speaker} text={turn.text} />
+              {conversation.map((turn) => (
+                <ChatBubble key={turn.id} turn={turn} onDelete={() => handleDeleteMessage(turn.id)} />
               ))}
               {currentTranscript && (
                 <div className="flex items-start gap-3 w-full justify-end">
@@ -221,4 +290,3 @@ export default function Home() {
     </main>
   );
 }
-
