@@ -1,0 +1,162 @@
+[
+  {
+    "id": "identity-1",
+    "metadata": {"category": "identity", "tags": ["name","identity"]},
+    "content": "Sohan Karfa is an aspiring software engineer with strong proficiency in full-stack web development, AI integration, and secure backend systems."
+  },
+  {
+    "id": "contact-1",
+    "metadata": {"category": "contact","tags":["email"]},
+    "content": "His email address is sohan.karfa@gmail.com."
+  },
+  {
+    "id": "contact-2",
+    "metadata": {"category": "contact","tags":["phone"]},
+    "content": "His phone number is +91 6295440070."
+  },
+  {
+    "id": "contact-3",
+    "metadata": {"category": "contact","tags":["linkedin"]},
+    "content": "His LinkedIn profile is linkedin.com/in/sohan-karfa."
+  },
+  {
+    "id": "contact-4",
+    "metadata": {"category": "contact","tags":["portfolio"]},
+    "content": "His portfolio website is sohan2001."
+  },
+  {
+    "id": "education-1",
+    "metadata": {"category": "education","tags":["bachelor","graduation"]},
+    "content": "He graduated with a Bachelor of Technology in Computer Science and Engineering with an 8.2 CGPA from Lovely Professional University, Punjab, India, in August 2025."
+  },
+  {
+    "id": "education-2",
+    "metadata": {"category": "education","tags":["intermediate","12th"]},
+    "content": "He completed Intermediate 12th Grade with 87.2% from Don Bosco High School, Tarakeswar, India, from April 2020 to March 2021."
+  },
+  {
+    "id": "education-3",
+    "metadata": {"category": "education","tags":["matriculation","10th"]},
+    "content": "He completed Matriculation 10th Grade with 91.43% from Vivekananda High School, Tarakeswar, India, from January 2018 to January 2019."
+  },
+  {
+    "id": "work-1",
+    "metadata": {"category": "experience","tags":["accenture","internship"]},
+    "content": "He worked as a Software Developer Trainee at Accenture in India from January 2025 to June 2025, trained in SAP ABAP."
+  },
+  {
+    "id": "work-2",
+    "metadata": {"category": "experience","tags":["freelancer","developer"]},
+    "content": "He is currently a Full Stack Developer at Freelancer.com from June 2025 to present, focusing on frontend, backend, database, API, cloud, and GenAI."
+  },
+  {
+    "id": "project-1",
+    "metadata": {"category": "project","tags":["news-ola","frontend","nextjs","tailwind"]},
+    "content": "In the News Ola project, he developed a comprehensive news portal with frontend built in Next.js and styled using Tailwind CSS for a clean and responsive UI."
+  },
+  {
+    "id": "project-2",
+    "metadata": {"category": "project","tags":["news-ola","backend","firebase"]},
+    "content": "In News Ola, he implemented backend services with REST API, integrated seamlessly with Firebase for real-time data storage."
+  },
+  {
+    "id": "project-3",
+    "metadata": {"category": "project","tags":["news-odia","automation","typescript","cronjobs"]},
+    "content": "In News Odia, he built automation using GitHub cron jobs written in TypeScript that aggregate news from RSS sources and push updates to the Firebase database."
+  },
+  {
+    "id": "project-4",
+    "metadata": {"category": "project","tags":["news-odia","scalability","users"]},
+    "content": "In News Odia, the platform handles 12,000–15,000 active daily users, showcasing end-to-end full stack development across frontend, backend, database, and automation."
+  },
+  {
+    "id": "project-5",
+    "metadata": {"category": "project","tags":["smate","ai","razorpay"]},
+    "content": "In the SMATE project, he built a powerful content creation tool with real-time editing, AI-assisted grammar correction, tone adjustment, and summarization, along with a secure subscription model using Razorpay payment gateway."
+  },
+  {
+    "id": "skills-frontend",
+    "metadata": {"category": "skills","tags":["frontend"]},
+    "content": "Frontend skills: Next.js, React, Redux, HTML5, CSS3, JavaScript, Bootstrap, Tailwind CSS."
+  },
+  {
+    "id": "skills-backend",
+    "metadata": {"category": "skills","tags":["backend"]},
+    "content": "Backend skills: Node.js, Express.js, Python, REST APIs."
+  },
+  {
+    "id": "skills-database",
+    "metadata": {"category": "skills","tags":["database"]},
+    "content": "Database skills: MongoDB, PostgreSQL, Firebase Firestore."
+  },
+  {
+    "id": "skills-cloud",
+    "metadata": {"category": "skills","tags":["cloud"]},
+    "content": "Cloud platforms: Google Cloud, Azure, Netlify, Vercel."
+  },
+  {
+    "id": "skills-other",
+    "metadata": {"category": "skills","tags":["uiux","seo","nocode","tools"]},
+    "content": "Other skills: UI/UX Design, SEO Optimization, no-code platforms (Lovable, Bubble, Replit, Firebase Studio), GitHub, CI/CD."
+  },
+  {
+    "id": "language-1",
+    "metadata": {"category": "languages","tags":["english"]},
+    "content": "He speaks English at an advanced level."
+  },
+  {
+    "id": "language-2",
+    "metadata": {"category": "languages","tags":["hindi"]},
+    "content": "He speaks Hindi at an advanced level."
+  },
+  {
+    "id": "language-3",
+    "metadata": {"category": "languages","tags":["bengali"]},
+    "content": "He is native in Bengali."
+  },
+  {
+    "id": "cert-1",
+    "metadata": {"category": "certifications","tags":["accenture"]},
+    "content": "He holds a certificate in Software Development Trainee from Accenture."
+  },
+  {
+    "id": "cert-2",
+    "metadata": {"category": "certifications","tags":["python","codetantra"]},
+    "content": "He holds a certificate in Object Oriented Programming using Python from CodeTantra."
+  },
+  {
+    "id": "cert-3",
+    "metadata": {"category": "certifications","tags":["google","prompt-engineering"]},
+    "content": "He holds a certificate in Prompt Engineering Guide from Google."
+  },
+  {
+    "id": "award-1",
+    "metadata": {"category": "achievements","tags":["coderush","newton-school"]},
+    "content": "He received the Globally Top 1% award in CodeRush October '23 from Newton School, with a global rank of 224 out of 31,847 participants."
+  },
+  {
+    "id": "award-2",
+    "metadata": {"category": "achievements","tags":["hackathon"]},
+    "content": "He achieved 1st place in the TechOcean Campus Mini Hackathon."
+  },
+  {
+    "id": "award-3",
+    "metadata": {"category": "achievements","tags":["story-hours","lpu"]},
+    "content": "He was Runner Up in Story Hours at Lovely Professional University."
+  },
+  {
+    "id": "hobby-1",
+    "metadata": {"category": "hobbies","tags":["photography"]},
+    "content": "His hobbies include photography, chess, music, and cycling."
+  },
+  {
+    "id": "preference-1",
+    "metadata": {"category": "preferences","tags":["movies","music","actor","food"]},
+    "content": "He loves sci-fi movies, the songs of Arijit Singh and Shreya Ghoshal, his favourite actor is Shah Rukh Khan, and he enjoys eating hot sondesh and rosogolla."
+  },
+  {
+    "id": "funfact-1",
+    "metadata": {"category": "funfacts","tags":["funny"]},
+    "content": "Funny incident: once he slept for 12 hours long."
+  }
+]

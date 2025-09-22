@@ -83,7 +83,7 @@ export default function Home() {
     recognitionRef.current = recognition;
 
     if (conversation.length === 0) {
-      setConversation([{ speaker: 'ai', text: "Hello! I'm Sohanware. How can I help you today?" }]);
+      setConversation([{ speaker: 'ai', text: "Hello! I'm Sohan. You can ask me anything about my professional background." }]);
     }
   }, [toast, status]);
 
@@ -221,3 +221,4 @@ export default function Home() {
     </main>
   );
 }
+
