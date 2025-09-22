@@ -203,38 +203,43 @@ export default function Home() {
   return (
     <main className="flex min-h-dvh w-full flex-col p-2.5">
       <Card className="w-full max-w-3xl mx-auto flex-1 flex flex-col shadow-2xl shadow-primary/10">
-        <CardHeader className="text-center relative">
-          <div className="flex justify-center items-center gap-2 mb-2">
-            <Bot className="size-8 text-primary" />
-            <CardTitle className="font-headline text-3xl">Sohanware</CardTitle>
+        <CardHeader className="relative">
+          <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-4">
+              <div className="flex-1 flex flex-col items-center sm:items-start">
+                  <div className="flex items-center gap-2">
+                      <Bot className="size-8 text-primary" />
+                      <CardTitle className="font-headline text-3xl">Sohanware</CardTitle>
+                  </div>
+                  <CardDescription>A casual conversational AI voice bot</CardDescription>
+              </div>
+
+              {conversation.length > 1 && (
+                <div className="flex-shrink-0">
+                  <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Button variant="destructive" size="icon" className="size-8">
+                          <Trash2 className="size-4" />
+                          <span className="sr-only">Delete All</span>
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            This will permanently delete your entire conversation history. This action cannot be undone.
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>Cancel</AlertDialogCancel>
+                          <AlertDialogAction onClick={handleDeleteAll}>
+                            Delete
+                          </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                </div>
+              )}
           </div>
-          <CardDescription>A casual conversational AI voice bot</CardDescription>
-          {conversation.length > 1 && (
-            <div className="absolute top-4 right-4">
-               <AlertDialog>
-                  <AlertDialogTrigger asChild>
-                    <Button variant="destructive" size="icon" className="size-8">
-                      <Trash2 className="size-4" />
-                      <span className="sr-only">Delete All</span>
-                    </Button>
-                  </AlertDialogTrigger>
-                  <AlertDialogContent>
-                    <AlertDialogHeader>
-                      <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                      <AlertDialogDescription>
-                        This will permanently delete your entire conversation history. This action cannot be undone.
-                      </AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>
-                      <AlertDialogCancel>Cancel</AlertDialogCancel>
-                      <AlertDialogAction onClick={handleDeleteAll}>
-                        Delete
-                      </AlertDialogAction>
-                    </AlertDialogFooter>
-                  </AlertDialogContent>
-                </AlertDialog>
-            </div>
-          )}
         </CardHeader>
         <CardContent className="flex-1 overflow-hidden">
           <ScrollArea className="h-full w-full pr-4" ref={scrollAreaRef}>
