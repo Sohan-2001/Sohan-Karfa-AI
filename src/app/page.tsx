@@ -231,117 +231,115 @@ export default function Home() {
   };
 
   return (
-    <div className="flex h-dvh w-full flex-col p-2.5">
-      <div className="flex flex-1 flex-col w-full max-w-3xl mx-auto bg-background">
-        <header className="flex items-center justify-between p-4 border-b">
-            <div className="flex items-center gap-2">
-                <Bot className="size-8 text-primary" />
-                <div>
-                    <h1 className="font-headline text-3xl">Sohanware</h1>
-                    <p className="text-sm text-muted-foreground">You Ask, Sohan Speaks</p>
-                </div>
-            </div>
+    <div className="flex h-dvh w-full flex-col bg-background p-2.5">
+      <header className="flex items-center justify-between p-4 border-b shrink-0">
+          <div className="flex items-center gap-2">
+              <Bot className="size-8 text-primary" />
+              <div>
+                  <h1 className="font-headline text-3xl">Sohanware</h1>
+                  <p className="text-sm text-muted-foreground">You Ask, Sohan Speaks</p>
+              </div>
+          </div>
 
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon">
-                  <Menu className="size-5" />
-                  <span className="sr-only">Open menu</span>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuLabel>Settings</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <div className="flex items-center justify-between px-2 py-1.5">
-                   <Label htmlFor="theme-switch" className="flex items-center gap-2 text-sm font-normal">
-                     {theme === 'dark' ? <Moon className="size-4" /> : <Sun className="size-4" />}
-                     <span>{theme === 'dark' ? 'Night Mode' : 'Light Mode'}</span>
-                   </Label>
-                   <Switch
-                     id="theme-switch"
-                     checked={theme === 'dark'}
-                     onCheckedChange={toggleTheme}
-                   />
-                </div>
-                <DropdownMenuSeparator />
-                 {conversation.length > 1 && (
-                   <AlertDialog>
-                      <AlertDialogTrigger asChild>
-                        <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
-                          <Trash2 className="size-4 mr-2" />
-                          <span>Delete All</span>
-                        </DropdownMenuItem>
-                      </AlertDialogTrigger>
-                      <AlertDialogContent>
-                        <AlertDialogHeader>
-                          <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                          <AlertDialogDescription>
-                            This will permanently delete your entire conversation history. This action cannot be undone.
-                          </AlertDialogDescription>
-                        </AlertDialogHeader>
-                        <AlertDialogFooter>
-                          <AlertDialogCancel>Cancel</AlertDialogCancel>
-                          <AlertDialogAction onClick={handleDeleteAll}>
-                            Delete
-                          </AlertDialogAction>
-                        </AlertDialogFooter>
-                      </AlertDialogContent>
-                    </AlertDialog>
-                 )}
-              </DropdownMenuContent>
-            </DropdownMenu>
-        </header>
-        <main className="flex-1 overflow-auto p-6">
-          <ScrollArea className="h-full w-full pr-4" ref={scrollAreaRef}>
-            <div className="space-y-4">
-              {conversation.map((turn) => (
-                <ChatBubble key={turn.id} turn={turn} onDelete={() => handleDeleteMessage(turn.id)} />
-              ))}
-              {currentTranscript && (
-                <div className="flex items-start gap-3 w-full justify-end">
-                   <div className="p-3 rounded-lg max-w-[80%] bg-primary/80 text-primary-foreground opacity-70">
-                      <p className="text-sm">{currentTranscript}</p>
-                   </div>
-                    <div className="flex-shrink-0 size-8 rounded-full bg-accent flex items-center justify-center">
-                      <User className="size-5 text-accent-foreground" />
-                    </div>
-                </div>
-              )}
-               {(status === 'processing' || status === 'speaking') &&
-                <div className="flex items-start gap-3 w-full">
-                  <div className="flex-shrink-0 size-8 rounded-full bg-muted flex items-center justify-center">
-                    <Bot className="size-5 text-muted-foreground animate-pulse" />
-                  </div>
-                </div>
-              }
-            </div>
-          </ScrollArea>
-        </main>
-        <footer className="flex flex-col items-center gap-4 p-6 border-t">
-          <div className="h-6 text-sm text-muted-foreground flex items-center">
-            {getStatusIndicator()}
-          </div>
-          <div className="flex items-center gap-4">
-             <Button
-                size="lg"
-                className={cn(
-                  "w-20 h-20 rounded-full shadow-lg transition-all duration-300",
-                  status === 'listening' ? 'bg-destructive hover:bg-destructive/90' : 'bg-primary hover:bg-primary/90 text-primary-foreground',
-                  status === 'processing' || status === 'speaking' ? 'opacity-50 cursor-not-allowed' : ''
-                )}
-                onClick={handleMicClick}
-                disabled={!isSupported || status === 'processing' || status === 'speaking'}
-              >
-                {status === 'listening' ? <MicOff className="size-8" /> : <Mic className="size-8" />}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <Menu className="size-5" />
+                <span className="sr-only">Open menu</span>
               </Button>
-              {status !== 'idle' && (
-                 <Button variant="outline" size="icon" onClick={handleEndConversation} className="rounded-full w-12 h-12" aria-label="End conversation">
-                    <Square className="size-5"/>
-                 </Button>
-              )}
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuLabel>Settings</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <div className="flex items-center justify-between px-2 py-1.5">
+                 <Label htmlFor="theme-switch" className="flex items-center gap-2 text-sm font-normal">
+                   {theme === 'dark' ? <Moon className="size-4" /> : <Sun className="size-4" />}
+                   <span>{theme === 'dark' ? 'Night Mode' : 'Light Mode'}</span>
+                 </Label>
+                 <Switch
+                   id="theme-switch"
+                   checked={theme === 'dark'}
+                   onCheckedChange={toggleTheme}
+                 />
+              </div>
+              <DropdownMenuSeparator />
+               {conversation.length > 1 && (
+                 <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                      <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                        <Trash2 className="size-4 mr-2" />
+                        <span>Delete All</span>
+                      </DropdownMenuItem>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                      <AlertDialogHeader>
+                        <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                        <AlertDialogDescription>
+                          This will permanently delete your entire conversation history. This action cannot be undone.
+                        </AlertDialogDescription>
+                      </AlertDialogHeader>
+                      <AlertDialogFooter>
+                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                        <AlertDialogAction onClick={handleDeleteAll}>
+                          Delete
+                        </AlertDialogAction>
+                      </AlertDialogFooter>
+                    </AlertDialogContent>
+                  </AlertDialog>
+               )}
+            </DropdownMenuContent>
+          </DropdownMenu>
+      </header>
+      <main className="flex-1 overflow-auto p-6">
+        <ScrollArea className="h-full w-full pr-4" ref={scrollAreaRef}>
+          <div className="space-y-4 max-w-3xl mx-auto w-full">
+            {conversation.map((turn) => (
+              <ChatBubble key={turn.id} turn={turn} onDelete={() => handleDeleteMessage(turn.id)} />
+            ))}
+            {currentTranscript && (
+              <div className="flex items-start gap-3 w-full justify-end">
+                 <div className="p-3 rounded-lg max-w-[80%] bg-primary/80 text-primary-foreground opacity-70">
+                    <p className="text-sm">{currentTranscript}</p>
+                 </div>
+                  <div className="flex-shrink-0 size-8 rounded-full bg-accent flex items-center justify-center">
+                    <User className="size-5 text-accent-foreground" />
+                  </div>
+              </div>
+            )}
+             {(status === 'processing' || status === 'speaking') &&
+              <div className="flex items-start gap-3 w-full">
+                <div className="flex-shrink-0 size-8 rounded-full bg-muted flex items-center justify-center">
+                  <Bot className="size-5 text-muted-foreground animate-pulse" />
+                </div>
+              </div>
+            }
           </div>
-        </footer>
-      </div>
+        </ScrollArea>
+      </main>
+      <footer className="flex flex-col items-center gap-4 p-6 border-t shrink-0">
+        <div className="h-6 text-sm text-muted-foreground flex items-center">
+          {getStatusIndicator()}
+        </div>
+        <div className="flex items-center gap-4">
+           <Button
+              size="lg"
+              className={cn(
+                "w-20 h-20 rounded-full shadow-lg transition-all duration-300",
+                status === 'listening' ? 'bg-destructive hover:bg-destructive/90' : 'bg-primary hover:bg-primary/90 text-primary-foreground',
+                status === 'processing' || status === 'speaking' ? 'opacity-50 cursor-not-allowed' : ''
+              )}
+              onClick={handleMicClick}
+              disabled={!isSupported || status === 'processing' || status === 'speaking'}
+            >
+              {status === 'listening' ? <MicOff className="size-8" /> : <Mic className="size-8" />}
+            </Button>
+            {status !== 'idle' && (
+               <Button variant="outline" size="icon" onClick={handleEndConversation} className="rounded-full w-12 h-12" aria-label="End conversation">
+                  <Square className="size-5"/>
+               </Button>
+            )}
+        </div>
+      </footer>
     </div>
   );
 }
