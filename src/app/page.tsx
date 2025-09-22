@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { Bot, Loader2, Mic, MicOff, Square, User, Volume2, Trash2 } from 'lucide-react';
+import { Bot, Loader2, Mic, MicOff, Square, User, Volume2, Trash2, Menu, Sun, Moon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -20,7 +20,16 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Switch } from "@/components/ui/switch";
+import { Label } from '@/components/ui/label';
 
 type ConversationStatus = 'idle' | 'listening' | 'processing' | 'speaking';
 export type ConversationTurn = {
@@ -34,12 +43,30 @@ export default function Home() {
   const [conversation, setConversation] = useState<ConversationTurn[]>([]);
   const [currentTranscript, setCurrentTranscript] = useState('');
   const [isSupported, setIsSupported] = useState(true);
+  const [theme, setTheme] = useState<'light' | 'dark'>('dark');
 
   const recognitionRef = useRef<SpeechRecognition | null>(null);
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
   const { toast } = useToast();
+  
+  useEffect(() => {
+    const storedTheme = localStorage.getItem('theme') as 'light' | 'dark' | null;
+    if (storedTheme) {
+      setTheme(storedTheme);
+    }
+  }, []);
+  
+  useEffect(() => {
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
 
   useEffect(() => {
     try {
@@ -199,6 +226,10 @@ export default function Home() {
         return 'Tap the mic to start';
     }
   };
+  
+  const toggleTheme = () => {
+    setTheme(prevTheme => prevTheme === 'dark' ? 'light' : 'dark');
+  };
 
   return (
     <main className="flex min-h-dvh w-full flex-col p-2.5">
@@ -213,32 +244,56 @@ export default function Home() {
                   <CardDescription>A casual conversational AI voice bot</CardDescription>
               </div>
 
-              {conversation.length > 1 && (
-                <div className="flex-shrink-0">
-                  <AlertDialog>
-                      <AlertDialogTrigger asChild>
-                        <Button variant="destructive" size="icon" className="size-8">
-                          <Trash2 className="size-4" />
-                          <span className="sr-only">Delete All</span>
-                        </Button>
-                      </AlertDialogTrigger>
-                      <AlertDialogContent>
-                        <AlertDialogHeader>
-                          <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                          <AlertDialogDescription>
-                            This will permanently delete your entire conversation history. This action cannot be undone.
-                          </AlertDialogDescription>
-                        </AlertDialogHeader>
-                        <AlertDialogFooter>
-                          <AlertDialogCancel>Cancel</AlertDialogCancel>
-                          <AlertDialogAction onClick={handleDeleteAll}>
-                            Delete
-                          </AlertDialogAction>
-                        </AlertDialogFooter>
-                      </AlertDialogContent>
-                    </AlertDialog>
-                </div>
-              )}
+              <div className="flex-shrink-0">
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" size="icon">
+                        <Menu className="size-5" />
+                        <span className="sr-only">Open menu</span>
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuLabel>Settings</DropdownMenuLabel>
+                      <DropdownMenuSeparator />
+                      <div className="flex items-center justify-between px-2 py-1.5">
+                         <Label htmlFor="theme-switch" className="flex items-center gap-2 text-sm font-normal">
+                           {theme === 'dark' ? <Moon className="size-4" /> : <Sun className="size-4" />}
+                           <span>{theme === 'dark' ? 'Night Mode' : 'Light Mode'}</span>
+                         </Label>
+                         <Switch
+                           id="theme-switch"
+                           checked={theme === 'dark'}
+                           onCheckedChange={toggleTheme}
+                         />
+                      </div>
+                      <DropdownMenuSeparator />
+                       {conversation.length > 1 && (
+                         <AlertDialog>
+                            <AlertDialogTrigger asChild>
+                              <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                                <Trash2 className="size-4 mr-2" />
+                                <span>Delete All</span>
+                              </DropdownMenuItem>
+                            </AlertDialogTrigger>
+                            <AlertDialogContent>
+                              <AlertDialogHeader>
+                                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                <AlertDialogDescription>
+                                  This will permanently delete your entire conversation history. This action cannot be undone.
+                                </AlertDialogDescription>
+                              </AlertDialogHeader>
+                              <AlertDialogFooter>
+                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                <AlertDialogAction onClick={handleDeleteAll}>
+                                  Delete
+                                </AlertDialogAction>
+                              </AlertDialogFooter>
+                            </AlertDialogContent>
+                          </AlertDialog>
+                       )}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+              </div>
           </div>
         </CardHeader>
         <CardContent className="flex-1 overflow-hidden">
