@@ -324,14 +324,14 @@ export default function Home() {
            <Button
               size="lg"
               className={cn(
-                "w-20 h-20 rounded-full shadow-lg transition-all duration-300",
+                "w-16 h-16 rounded-full shadow-lg transition-all duration-300",
                 status === 'listening' ? 'bg-destructive hover:bg-destructive/90' : 'bg-primary hover:bg-primary/90 text-primary-foreground',
                 status === 'processing' || status === 'speaking' ? 'opacity-50 cursor-not-allowed' : ''
               )}
               onClick={handleMicClick}
               disabled={!isSupported || status === 'processing' || status === 'speaking'}
             >
-              {status === 'listening' ? <MicOff className="size-8" /> : <Mic className="size-8" />}
+              {status === 'listening' ? <MicOff className="size-7" /> : <Mic className="size-7" />}
             </Button>
             {status !== 'idle' && (
                <Button variant="outline" size="icon" onClick={handleEndConversation} className="rounded-full w-12 h-12" aria-label="End conversation">
