@@ -158,8 +158,8 @@ export default function Home() {
   };
 
   return (
-    <main className="flex min-h-screen w-full flex-col items-center justify-center p-4">
-      <Card className="w-full max-w-lg mx-auto shadow-2xl shadow-primary/10">
+    <main className="flex min-h-screen w-full flex-col p-[10px]">
+      <Card className="w-full flex-1 flex flex-col shadow-2xl shadow-primary/10">
         <CardHeader className="text-center">
           <div className="flex justify-center items-center gap-2 mb-2">
             <Bot className="size-8 text-primary" />
@@ -167,8 +167,8 @@ export default function Home() {
           </div>
           <CardDescription>A casual conversational AI voice bot</CardDescription>
         </CardHeader>
-        <CardContent>
-          <ScrollArea className="h-[400px] w-full pr-4" ref={scrollAreaRef}>
+        <CardContent className="flex-1 overflow-hidden">
+          <ScrollArea className="h-full w-full pr-4" ref={scrollAreaRef}>
             <div className="space-y-4">
               {conversation.map((turn, index) => (
                 <ChatBubble key={index} speaker={turn.speaker} text={turn.text} />
