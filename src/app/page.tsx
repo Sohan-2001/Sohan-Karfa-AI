@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Bot, Loader2, Mic, MicOff, Square, User, Volume2, Trash2, Menu, Sun, Moon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { getAiResponse } from './actions';
@@ -292,7 +291,7 @@ export default function Home() {
               </DropdownMenuContent>
             </DropdownMenu>
         </header>
-        <div className="flex-1 overflow-auto p-6">
+        <main className="flex-1 overflow-auto p-6">
           <ScrollArea className="h-full w-full pr-4" ref={scrollAreaRef}>
             <div className="space-y-4">
               {conversation.map((turn) => (
@@ -317,7 +316,7 @@ export default function Home() {
               }
             </div>
           </ScrollArea>
-        </div>
+        </main>
         <footer className="flex flex-col items-center gap-4 p-6 border-t">
           <div className="h-6 text-sm text-muted-foreground flex items-center">
             {getStatusIndicator()}
