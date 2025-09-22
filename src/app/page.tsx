@@ -232,71 +232,69 @@ export default function Home() {
   };
 
   return (
-    <main className="flex min-h-dvh w-full flex-col p-2.5">
-      <Card className="w-full max-w-3xl mx-auto flex-1 flex flex-col shadow-2xl shadow-primary/10">
-        <CardHeader className="relative">
-          <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-4">
-              <div className="flex-1 flex flex-col items-center sm:items-start">
-                  <div className="flex items-center gap-2">
-                      <Bot className="size-8 text-primary" />
-                      <CardTitle className="font-headline text-3xl">Sohanware</CardTitle>
-                  </div>
-                  <CardDescription>A casual conversational AI voice bot</CardDescription>
-              </div>
+    <main className="flex h-dvh w-full flex-col p-2.5">
+      <div className="flex-1 flex flex-col w-full max-w-3xl mx-auto bg-background">
+        <header className="relative flex items-center justify-between p-4 border-b">
+            <div className="flex-1">
+                <div className="flex items-center gap-2">
+                    <Bot className="size-8 text-primary" />
+                    <h1 className="font-headline text-3xl">Sohanware</h1>
+                </div>
+                <p className="text-sm text-muted-foreground">You Ask, Sohan Speaks</p>
+            </div>
 
-              <div className="flex-shrink-0">
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon">
-                        <Menu className="size-5" />
-                        <span className="sr-only">Open menu</span>
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuLabel>Settings</DropdownMenuLabel>
-                      <DropdownMenuSeparator />
-                      <div className="flex items-center justify-between px-2 py-1.5">
-                         <Label htmlFor="theme-switch" className="flex items-center gap-2 text-sm font-normal">
-                           {theme === 'dark' ? <Moon className="size-4" /> : <Sun className="size-4" />}
-                           <span>{theme === 'dark' ? 'Night Mode' : 'Light Mode'}</span>
-                         </Label>
-                         <Switch
-                           id="theme-switch"
-                           checked={theme === 'dark'}
-                           onCheckedChange={toggleTheme}
-                         />
-                      </div>
-                      <DropdownMenuSeparator />
-                       {conversation.length > 1 && (
-                         <AlertDialog>
-                            <AlertDialogTrigger asChild>
-                              <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
-                                <Trash2 className="size-4 mr-2" />
-                                <span>Delete All</span>
-                              </DropdownMenuItem>
-                            </AlertDialogTrigger>
-                            <AlertDialogContent>
-                              <AlertDialogHeader>
-                                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                                <AlertDialogDescription>
-                                  This will permanently delete your entire conversation history. This action cannot be undone.
-                                </AlertDialogDescription>
-                              </AlertDialogHeader>
-                              <AlertDialogFooter>
-                                <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                <AlertDialogAction onClick={handleDeleteAll}>
-                                  Delete
-                                </AlertDialogAction>
-                              </AlertDialogFooter>
-                            </AlertDialogContent>
-                          </AlertDialog>
-                       )}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-              </div>
-          </div>
-        </CardHeader>
-        <CardContent className="flex-1 overflow-hidden">
+            <div className="flex-shrink-0">
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="icon">
+                      <Menu className="size-5" />
+                      <span className="sr-only">Open menu</span>
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuLabel>Settings</DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <div className="flex items-center justify-between px-2 py-1.5">
+                       <Label htmlFor="theme-switch" className="flex items-center gap-2 text-sm font-normal">
+                         {theme === 'dark' ? <Moon className="size-4" /> : <Sun className="size-4" />}
+                         <span>{theme === 'dark' ? 'Night Mode' : 'Light Mode'}</span>
+                       </Label>
+                       <Switch
+                         id="theme-switch"
+                         checked={theme === 'dark'}
+                         onCheckedChange={toggleTheme}
+                       />
+                    </div>
+                    <DropdownMenuSeparator />
+                     {conversation.length > 1 && (
+                       <AlertDialog>
+                          <AlertDialogTrigger asChild>
+                            <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                              <Trash2 className="size-4 mr-2" />
+                              <span>Delete All</span>
+                            </DropdownMenuItem>
+                          </AlertDialogTrigger>
+                          <AlertDialogContent>
+                            <AlertDialogHeader>
+                              <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                              <AlertDialogDescription>
+                                This will permanently delete your entire conversation history. This action cannot be undone.
+                              </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                              <AlertDialogCancel>Cancel</AlertDialogCancel>
+                              <AlertDialogAction onClick={handleDeleteAll}>
+                                Delete
+                              </AlertDialogAction>
+                            </AlertDialogFooter>
+                          </AlertDialogContent>
+                        </AlertDialog>
+                     )}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+            </div>
+        </header>
+        <div className="flex-1 overflow-hidden p-6">
           <ScrollArea className="h-full w-full pr-4" ref={scrollAreaRef}>
             <div className="space-y-4">
               {conversation.map((turn) => (
@@ -321,8 +319,8 @@ export default function Home() {
               }
             </div>
           </ScrollArea>
-        </CardContent>
-        <CardFooter className="flex-col gap-4 pt-6">
+        </div>
+        <footer className="flex flex-col items-center gap-4 p-6 border-t">
           <div className="h-6 text-sm text-muted-foreground flex items-center">
             {getStatusIndicator()}
           </div>
@@ -345,8 +343,8 @@ export default function Home() {
                  </Button>
               )}
           </div>
-        </CardFooter>
-      </Card>
+        </footer>
+      </div>
     </main>
   );
 }
