@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'VoiceFlow',
+  title: 'Sohanware',
   description: 'A casual conversational AI voice bot app.',
 };
 

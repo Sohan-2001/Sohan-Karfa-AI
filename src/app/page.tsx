@@ -83,7 +83,7 @@ export default function Home() {
     recognitionRef.current = recognition;
 
     if (conversation.length === 0) {
-      setConversation([{ speaker: 'ai', text: "Hello! I'm VoiceFlow. How can I help you today?" }]);
+      setConversation([{ speaker: 'ai', text: "Hello! I'm Sohanware. How can I help you today?" }]);
     }
   }, [toast, status]);
 
@@ -163,7 +163,7 @@ export default function Home() {
         <CardHeader className="text-center">
           <div className="flex justify-center items-center gap-2 mb-2">
             <Bot className="size-8 text-primary" />
-            <CardTitle className="font-headline text-3xl">VoiceFlow</CardTitle>
+            <CardTitle className="font-headline text-3xl">Sohanware</CardTitle>
           </div>
           <CardDescription>A casual conversational AI voice bot</CardDescription>
         </CardHeader>
